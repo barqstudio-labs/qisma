@@ -1,0 +1,32 @@
+Qisma (قسمة)
+============
+
+This project is a derivative work based on:
+
+  Settl — a no-signup bill splitter that runs entirely in the browser
+  https://github.com/lewis0926/settl
+  Copyright (c) 2026 Lewis Shum
+  Licensed under the MIT License (see LICENSE).
+
+Upstream commit used: see details.txt (recorded at build time).
+
+What Qisma changed
+------------------
+- Full Arabic (RTL) interface, new name, logo, colour system, layout and typography.
+- New three-tab flow with an event title, inline person entry and share percentages.
+- Exchange rates are entered by the user and stored on the device. The upstream
+  version fetched daily rates from a public CDN; Qisma makes no network request
+  at all, so it works fully offline and reveals nothing to third parties.
+- Added: WhatsApp summary sharing, copy-to-clipboard summary, print/PDF settlement
+  sheet, JSON backup export and import, installable offline PWA (service worker),
+  Arabic currency set with EGP as default.
+- Fixes: the payer is revalidated when people are removed, expenses of removed
+  people are cleaned up (including their participant lists), duplicate names are
+  rejected, transfers are rounded per transfer so the printed sheet adds up,
+  unknown payers and empty participant lists no longer skew balances.
+- Removed: Docker/nginx deployment files, the upstream ESLint config, and the
+  upstream footer/link to the original author's personal site (attribution moved
+  to the in-app footer credit and to this NOTICE).
+
+The settlement algorithm (greedy minimal-transfer matching) is kept from upstream
+with the changes listed above.
