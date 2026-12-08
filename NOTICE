@@ -8,8 +8,6 @@ This project is a derivative work based on:
   Copyright (c) 2026 Lewis Shum
   Licensed under the MIT License (see LICENSE).
 
-Upstream commit used: see details.txt (recorded at build time).
-
 What Qisma changed
 ------------------
 - Full Arabic (RTL) interface, new name, logo, colour system, layout and typography.
