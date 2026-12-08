@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { useAppContext } from '../context/AppContext.tsx'
-import { calcSettlement, convert, fmtMoney, buildShareText, splitShares, DEFAULT_CURRENCY } from '../utils.ts'
+import { calcSettlement, convert, fmtMoney, buildShareText, splitShares, DEFAULT_CURRENCY , arNum } from '../utils.ts'
 import type { AppState, Expense } from '../types.ts'
 import { IconWhatsApp, IconCopy, IconPrint, IconDownload, IconUpload, IconChevron } from './Icons.tsx'
 
@@ -92,7 +92,7 @@ export default function Settlement() {
         <span className="step-badge settled">✓</span>
         <div>
           <h2>{title.trim() || 'التسوية'}</h2>
-          <p className="step-sub">{people.length} أشخاص · {expenses.length} مصروف · الإجمالي {display(total)}</p>
+          <p className="step-sub">{arNum(people.length)} أشخاص · {arNum(expenses.length)} مصروف · الإجمالي {display(total)}</p>
         </div>
       </div>
 
@@ -145,7 +145,7 @@ export default function Settlement() {
                   <span className="breakdown-meta">
                     <span className="breakdown-paid">
                       {e.paidBy}
-                      {isPartial && <> · {e.participants!.length} من {people.length}</>}
+                      {isPartial && <> · {arNum(e.participants!.length)} من {arNum(people.length)}</>}
                     </span>
                     <span className="breakdown-amount">
                       {fmtMoney(e.amount, multiCurrency ? e.currency : DEFAULT_CURRENCY)}
