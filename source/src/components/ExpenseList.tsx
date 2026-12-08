@@ -151,7 +151,7 @@ export default function ExpenseList() {
               id="exp-amount"
               type="number"
               inputMode="decimal"
-              placeholder="0.00"
+              placeholder="٠٫٠٠"
               min="0.01"
               step="0.01"
               value={amount}
