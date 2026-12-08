@@ -193,3 +193,19 @@ export function splitShares(
 
   return people.map((name, i) => ({ name, amount: cents[i] / 100, pct: pcts[i] }))
 }
+
+export function plural(n: number, forms: [string, string, string, string]): string {
+  if (n === 1) return forms[0]
+  if (n === 2) return forms[1]
+  const x = n % 100
+  if (x >= 3 && x <= 10) return forms[2]
+  return forms[3]
+}
+
+export const PEOPLE_FORMS: [string, string, string, string] = ['شخص واحد', 'شخصين', 'أشخاص', 'شخصًا']
+export const EXPENSE_FORMS: [string, string, string, string] = ['مصروف واحد', 'مصروفين', 'مصاريف', 'مصروفًا']
+
+export function countPhrase(n: number, forms: [string, string, string, string]): string {
+  const p = plural(n, forms)
+  return n === 1 || n === 2 ? p : `${arNum(n)} ${p}`
+}
