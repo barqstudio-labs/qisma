@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { uid, fmtMoney, CURRENCIES, CURRENCY_NAMES, DEFAULT_CURRENCY } from '../utils.ts'
+import { uid, fmtMoney, CURRENCIES, CURRENCY_NAMES, DEFAULT_CURRENCY , arNum } from '../utils.ts'
 import { useAppContext } from '../context/AppContext.tsx'
 import Dropdown from './Dropdown.tsx'
 import { IconTrash, IconPencil } from './Icons.tsx'
@@ -93,7 +93,7 @@ export default function ExpenseList() {
   return (
     <section className="step-card">
       <div className="step-header">
-        <span className="step-badge">2</span>
+        <span className="step-badge">٢</span>
         <div>
           <h2>المصاريف</h2>
           <p className="step-sub">مين دفع إيه؟ الحصص بتتوزّع حسب النسب اللي حددتها.</p>
@@ -232,7 +232,7 @@ export default function ExpenseList() {
                 <span className="expense-meta">
                   دفعها {e.paidBy}
                   {splitByPerson && e.participants && e.participants.length < people.length && (
-                    <> · {e.participants.length} من {people.length}</>
+                    <> · {arNum(e.participants.length)} من {arNum(people.length)}</>
                   )}
                 </span>
               </div>
