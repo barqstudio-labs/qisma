@@ -6,7 +6,7 @@ import ExpenseList from './components/ExpenseList.tsx'
 import Settlement from './components/Settlement.tsx'
 import Logo from './components/Logo.tsx'
 import type { Step } from './types.ts'
-import { arNum } from './utils.ts'
+import { arNum, convert, fmtMoney } from './utils.ts'
 
 const STEPS: { id: Step; label: string }[] = [
   { id: 'setup', label: 'الأشخاص' },
@@ -25,6 +25,7 @@ function AppShell() {
     return () => window.removeEventListener('app:sw-updated', onUpdate)
   }, [])
   const stepIndex = STEPS.findIndex(s => s.id === state.step)
+  const total = state.expenses.reduce((sum, e) => sum + convert(e.amount, e.currency, state.settleCurrency, state.rates), 0)
 
   return (
     <div className="app">
@@ -79,9 +80,29 @@ function AppShell() {
       </nav>
 
       <main className="app-main">
-        {state.step === 'setup' && <PeopleSetup />}
-        {state.step === 'expenses' && <ExpenseList />}
-        {state.step === 'settlement' && <Settlement />}
+        <div className="app-col">
+          {state.step === 'setup' && <PeopleSetup />}
+          {state.step === 'expenses' && <ExpenseList />}
+          {state.step === 'settlement' && <Settlement />}
+        </div>
+        <aside className="app-side" aria-label="ملخص الحساب">
+          <h2 className="side-title">ملخص الحساب</h2>
+          <dl className="side-list">
+            <div>
+              <dt>الأشخاص</dt>
+              <dd>{arNum(state.people.length)}</dd>
+            </div>
+            <div>
+              <dt>المصاريف</dt>
+              <dd>{arNum(state.expenses.length)}</dd>
+            </div>
+            <div>
+              <dt>الإجمالي</dt>
+              <dd>{fmtMoney(total, state.settleCurrency)}</dd>
+            </div>
+          </dl>
+          <p className="side-note">الملخص بيتحدّث لوحده مع كل بند بتضيفه، وبيفضل ظاهر وإنت بتنقّل بين الخطوات.</p>
+        </aside>
       </main>
 
       <footer className="app-footer">
