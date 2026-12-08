@@ -17,7 +17,7 @@ export default function PeopleSetup() {
       return
     }
     if (people.length >= 20) {
-      setError('الحد الأقصى 20 شخص')
+      setError('الحد الأقصى ٢٠ شخصًا')
       return
     }
     patch({ people: [...people, trimmed], weights: { ...weights, [trimmed]: 1 } })
