@@ -6,6 +6,7 @@ import ExpenseList from './components/ExpenseList.tsx'
 import Settlement from './components/Settlement.tsx'
 import Logo from './components/Logo.tsx'
 import type { Step } from './types.ts'
+import { arNum } from './utils.ts'
 
 const STEPS: { id: Step; label: string }[] = [
   { id: 'setup', label: 'الأشخاص' },
@@ -71,7 +72,7 @@ function AppShell() {
             onClick={() => patch({ step: s.id })}
             aria-current={state.step === s.id ? 'step' : undefined}
           >
-            <span className="stepper-num">{i < stepIndex ? '✓' : i + 1}</span>
+            <span className="stepper-num">{i < stepIndex ? '✓' : arNum(i + 1)}</span>
             <span className="stepper-label">{s.label}</span>
           </button>
         ))}
