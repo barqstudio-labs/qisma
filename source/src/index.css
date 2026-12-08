@@ -649,3 +649,18 @@ h1, h2, h3, .brand-name, .section-label, .event-title { letter-spacing: 0; line-
 .transfer-amount, .expense-amount, .breakdown-amount { font-variant-numeric: tabular-nums; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media (min-width: 900px) { .app-main { max-width: 860px; } }
+
+/* نَوى wide screens: two columns */
+.app-side { display: none; }
+@media (min-width: 1100px) {
+  .app-header, .event-bar, .stepper, .app-main, .app-footer { max-width: 1100px; }
+  .app-main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+  .app-side { display: block; position: sticky; top: 24px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .side-title { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--text); }
+  .side-list { display: grid; gap: 10px; margin: 0; }
+  .side-list > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: 13.5px; color: var(--dim); }
+  .side-list > div:last-child { padding-bottom: 0; border-bottom: 0; }
+  .side-list dt { margin: 0; }
+  .side-list dd { margin: 0; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+  .side-note { margin: 14px 0 0; font-size: 12px; line-height: 1.7; color: var(--dim); }
+}
