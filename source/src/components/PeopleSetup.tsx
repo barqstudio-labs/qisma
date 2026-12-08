@@ -135,7 +135,7 @@ export default function PeopleSetup() {
         disabled={people.length < 2}
       >
         {people.length < 2
-          ? `محتاج ${2 - people.length} شخص كمان عشان تكمّل`
+          ? (2 - people.length === 1 ? 'محتاج شخص واحد كمان عشان تكمّل' : 'محتاج شخصين كمان عشان تكمّل')
           : `كمّل مع ${people.length} أشخاص`}
       </button>
     </section>
