@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { useAppContext } from '../context/AppContext.tsx'
-import { calcSettlement, convert, fmtMoney, buildShareText, splitShares, DEFAULT_CURRENCY , arNum } from '../utils.ts'
+import { calcSettlement, convert, fmtMoney, buildShareText, splitShares, DEFAULT_CURRENCY, arNum, countPhrase, PEOPLE_FORMS, EXPENSE_FORMS } from '../utils.ts'
 import type { AppState, Expense } from '../types.ts'
 import { IconWhatsApp, IconCopy, IconPrint, IconDownload, IconUpload, IconChevron } from './Icons.tsx'
 
@@ -92,7 +92,7 @@ export default function Settlement() {
         <span className="step-badge settled">✓</span>
         <div>
           <h2>{title.trim() || 'التسوية'}</h2>
-          <p className="step-sub">{arNum(people.length)} أشخاص · {arNum(expenses.length)} مصروف · الإجمالي {display(total)}</p>
+          <p className="step-sub">{countPhrase(people.length, PEOPLE_FORMS)} · {countPhrase(expenses.length, EXPENSE_FORMS)} · الإجمالي {display(total)}</p>
         </div>
       </div>
 
@@ -122,7 +122,7 @@ export default function Settlement() {
               <li key={s.name} className="breakdown-item">
                 <span className="breakdown-desc">{s.name}</span>
                 <span className="breakdown-meta">
-                  <span className="breakdown-paid">{total > 0 ? `${s.pct}%` : '0%'}</span>
+                  <span className="breakdown-paid">{total > 0 ? `${arNum(Math.round(s.pct))}٪` : '٠٪'}</span>
                   <span className="breakdown-amount">{display(s.amount)}</span>
                 </span>
               </li>
@@ -180,7 +180,7 @@ export default function Settlement() {
           <IconCopy /> {copied ? 'اتنسخ ✓' : 'انسخ الملخص'}
         </button>
         <button className="btn-secondary" onClick={() => window.print()}>
-          <IconPrint /> طباعة / PDF
+          <IconPrint /> طباعة
         </button>
       </div>
 
