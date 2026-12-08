@@ -664,3 +664,15 @@ h1, h2, h3, .brand-name, .section-label, .event-title { letter-spacing: 0; line-
   .side-list dd { margin: 0; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
   .side-note { margin: 14px 0 0; font-size: 12px; line-height: 1.7; color: var(--dim); }
 }
+
+@media (min-width: 1100px) {
+  .app { display: flex; flex-direction: column; min-height: 100vh; }
+  .app-main { min-height: 560px; }
+  .app-footer { margin-top: auto; }
+}
+
+/* QA: touch targets, headings, arabic numerals */
+.event-title { min-height: 48px; padding: 12px 14px; }
+.switch { min-height: 44px; min-width: 52px; }
+.card > h3 { margin-top: 20px; font-size: 15px; }
+.card > h3:first-child { margin-top: 0; }
