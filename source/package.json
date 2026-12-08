@@ -7,8 +7,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/check-build.mjs dist",
     "typecheck": "tsc -p tsconfig.app.json",
-    "preview": "vite preview",
-    "test": "node --test tests/ || echo 'no tests dir'"
+    "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.2.6",
