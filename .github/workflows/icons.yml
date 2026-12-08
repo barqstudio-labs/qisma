@@ -32,7 +32,7 @@ jobs:
           const svg=readFileSync('site/icon.svg','utf8');
           const full=svg.replace(/rx=\"11\"/,'rx=\"0\"');
           const t=[['site/icon-192.png',192,svg],['site/icon-512.png',512,svg],['site/icon-180.png',180,full],['site/icon-maskable-512.png',512,full]];
-          for(const [f,s,src] of t){const png=new Resvg(src,{fitTo:{mode:'width',value:s}}).render().asPng();writeFileSync('site/'+f,png);console.log(f,png.length);}
+          for(const [f,s,src] of t){const png=new Resvg(src,{fitTo:{mode:'width',value:s}}).render().asPng();writeFileSync(f,png);console.log(f,png.length);}
           "
       - name: Commit the regenerated icons
         run: |
