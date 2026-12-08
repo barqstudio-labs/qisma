@@ -105,7 +105,7 @@ export function convert(amount: number, from: string, to: string, rates: Record<
 }
 
 export function fmt(amount: number): string {
-  return (Math.round(amount * 100) / 100).toLocaleString('en-US', {
+  return (Math.round(amount * 100) / 100).toLocaleString('ar-EG', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })
@@ -113,6 +113,10 @@ export function fmt(amount: number): string {
 
 export function fmtMoney(amount: number, currency: string): string {
   return `${fmt(amount)} ${CURRENCY_SIGNS[currency] ?? currency}`
+}
+
+export function arNum(v: number | string): string {
+  return String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d])
 }
 
 export function uid(): string {
