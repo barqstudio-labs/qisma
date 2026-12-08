@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAppContext } from '../context/AppContext.tsx'
-import { sharePercent } from '../utils.ts'
+import { sharePercent, countPhrase, PEOPLE_FORMS } from '../utils.ts'
 import { IconTrash } from './Icons.tsx'
 
 export default function PeopleSetup() {
@@ -136,7 +136,7 @@ export default function PeopleSetup() {
       >
         {people.length < 2
           ? (2 - people.length === 1 ? 'محتاج شخص واحد كمان عشان تكمّل' : 'محتاج شخصين كمان عشان تكمّل')
-          : `كمّل مع ${people.length} أشخاص`}
+          : `كمّل مع ${countPhrase(people.length, PEOPLE_FORMS)}`}
       </button>
     </section>
   )
