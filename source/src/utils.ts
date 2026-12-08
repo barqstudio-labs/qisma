@@ -64,6 +64,13 @@ export function calcSettlement(
     if (d.amount < 0.005) di++
   }
 
+  // Phase 4: assign any leftover cent to the last transfer so the sheet closes at 100%.
+  const leftover = creditors.reduce((s, c) => s + Math.max(0, c.amount), 0)
+  if (leftover > 0.004 && transfers.length > 0) {
+    const last = transfers[transfers.length - 1]
+    last.amount = Math.round((last.amount + leftover) * 100) / 100
+  }
+
   return transfers
 }
 
