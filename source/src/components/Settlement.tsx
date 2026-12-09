@@ -184,7 +184,7 @@ export default function Settlement() {
         </button>
       </div>
 
-      <details className="backup">
+      <details className="backup" open>
         <summary>نسخة احتياطية من الحساب</summary>
         <p className="backup-hint">
           كل حاجة متخزنة على جهازك بس. لو هتغيّر المتصفح أو تحب تحتفظ بالحساب، صدّر ملف واحتفظ بيه.
