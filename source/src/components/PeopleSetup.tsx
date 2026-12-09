@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAppContext } from '../context/AppContext.tsx'
-import { sharePercent, countPhrase, PEOPLE_FORMS } from '../utils.ts'
+import { sharePercent, countPhrase, PEOPLE_FORMS, arNum } from '../utils.ts'
 import { IconTrash } from './Icons.tsx'
 
 export default function PeopleSetup() {
@@ -50,7 +50,7 @@ export default function PeopleSetup() {
   return (
     <section className="step-card">
       <div className="step-header">
-        <span className="step-badge">1</span>
+        <span className="step-badge">١</span>
         <div>
           <h2>مين معانا في الحساب؟</h2>
           <p className="step-sub">ضيف كل الأسماء، ولو حد حصته مختلفة عدّل النسبة.</p>
@@ -103,7 +103,7 @@ export default function PeopleSetup() {
                     />
                     <span className="ratio-x">×</span>
                   </div>
-                  <span className="ratio-pct">{pct.toFixed(pct % 1 === 0 ? 0 : 1)}%</span>
+                  <span className="ratio-pct">{arNum(pct.toFixed(pct % 1 === 0 ? 0 : 1)).replace('.', '٫')}٪</span>
                   <button
                     className="ratio-remove"
                     onClick={() => removePerson(p)}
