@@ -109,7 +109,7 @@ function AppShell() {
         <span>بدون تسجيل · بياناتك على جهازك · بدون إعلانات</span>
         <span className="footer-credit">
           مبني على مشروع Settl المفتوح — Copyright © 2026 Lewis Shum —{' '}
-          <a className="footer-link" href={`${import.meta.env.BASE_URL}NOTICE.txt`} target="_blank" rel="noopener noreferrer">
+          <a className="footer-link" href={`${import.meta.env.BASE_URL}LICENSE`} target="_blank" rel="noopener noreferrer">الترخيص</a> · <a className="footer-link" href={`${import.meta.env.BASE_URL}NOTICE.txt`} target="_blank" rel="noopener noreferrer">
             الإشعار والترخيص (MIT)
           </a>
         </span>
