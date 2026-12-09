@@ -7,6 +7,7 @@ src:url(data:font/woff2;base64,d09GMgABAAAAAHrEABUAAAAA+eQAAHpNAAEAAAAAAAAAAAAAA
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
+  color-scheme: light;
   /* نَوى tokens */
   --green:      #5b3fa8;   /* brand (يستخدمه الكود كاسم --green) */
   --green-mid:  #7355c9;
@@ -30,6 +31,7 @@ src:url(data:font/woff2;base64,d09GMgABAAAAAHrEABUAAAAA+eQAAHpNAAEAAAAAAAAAAAAAA
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --green:      #b7a2f2;
   --green-mid:  #cbb9f8;
   --green-soft: #241c3a;
