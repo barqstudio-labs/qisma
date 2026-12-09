@@ -20,7 +20,7 @@ src:url(data:font/woff2;base64,d09GMgABAAAAAHrEABUAAAAA+eQAAHpNAAEAAAAAAAAAAAAAA
   --border-2:   #d3d0de;
   --text:       #17161d;
   --muted:      #62606e;
-  --dim:        #8d8a99;
+  --dim:        #5f5d6a;
   --shadow:     0 1px 2px rgba(23, 22, 29, .05), 0 6px 20px rgba(23, 22, 29, .06);
   --radius:     16px;
   --font: 'Readex Pro', 'Noto Kufi Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
@@ -39,7 +39,7 @@ src:url(data:font/woff2;base64,d09GMgABAAAAAHrEABUAAAAA+eQAAHpNAAEAAAAAAAAAAAAAA
   --border-2:   #3a374b;
   --text:       #eceaf4;
   --muted:      #a5a2b4;
-  --dim:        #7a7789;
+  --dim:        #98959f;
   --shadow:     0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .35);
 }
 
