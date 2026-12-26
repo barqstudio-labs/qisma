@@ -730,3 +730,7 @@ input[type="range"] { height: 44px !important; }
     scroll-behavior: auto !important;
   }
 }
+
+/* a11y: WhatsApp button contrast 4.38 -> 4.79 (white on #1d8348) */
+.btn-whatsapp { background: #1d8348 !important; }
+.btn-whatsapp:hover { background: #176c3a !important; }
